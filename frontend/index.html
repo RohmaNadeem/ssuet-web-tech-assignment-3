@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SSUET Web Technologies Assignment 3 - Premium Task Management Dashboard. Built with Node.js, Express, MongoDB, and modern AJAX.">
+  <title>TaskSphere // Responsive Task Dashboard</title>
+  
+  <!-- Google Fonts (Inter & Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Full Background Glow Elements -->
+  <div class="glow-bg-1"></div>
+  <div class="glow-bg-2"></div>
+
+  <div class="dashboard-wrapper">
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <h1 id="app-title">TaskSphere</h1>
+      </div>
+      <div class="header-stats">
+        <div class="stat-card" id="stat-total-card">
+          <span class="stat-label">Total</span>
+          <span class="stat-value" id="count-total">0</span>
+        </div>
+        <div class="stat-card" id="stat-pending-card">
+          <span class="stat-label">Pending</span>
+          <span class="stat-value" id="count-pending">0</span>
+        </div>
+        <div class="stat-card" id="stat-completed-card">
+          <span class="stat-label">Completed</span>
+          <span class="stat-value" id="count-completed">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      
+      <!-- Left Column: Task Form (Grid Column 1) -->
+      <section class="form-section">
+        <div class="glass-panel form-container">
+          <h2>Create New Task</h2>
+          <form id="task-form" novalidate>
+            <div class="form-group">
+              <label for="task-title">Task Title <span class="required">*</span></label>
+              <input type="text" id="task-title" name="title" placeholder="e.g. Design Landing Page" required minlength="3">
+              <span class="error-msg" id="title-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="task-desc">Description</label>
+              <textarea id="task-desc" name="description" placeholder="Briefly describe the task goals..." rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="task-priority">Priority <span class="required">*</span></label>
+                <select id="task-priority" name="priority" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="task-category">Category</label>
+                <input type="text" id="task-category" name="category" placeholder="General" value="General">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="task-date">Due Date</label>
+              <input type="date" id="task-date" name="dueDate">
+            </div>
+
+            <button type="submit" id="btn-submit-task" class="btn-primary">
+              <span class="btn-text">Add Task</span>
+              <span class="btn-loader hidden"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: Tasks Board (Grid Column 2) -->
+      <section class="board-section">
+        <div class="board-header">
+          <div class="filters-bar">
+            <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+            <button class="filter-btn" data-filter="pending" id="filter-pending">Pending</button>
+            <button class="filter-btn" data-filter="completed" id="filter-completed">Completed</button>
+          </div>
+          
+          <div class="sorting-bar">
+            <label for="task-sort">Sort by:</label>
+            <select id="task-sort">
+              <option value="newest">Newest First</option>
+              <option value="priority">Priority</option>
+              <option value="date">Due Date</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="toast-notification" class="toast hidden"></div>
+
+        <!-- Tasks Dynamic List Container -->
+        <div class="tasks-container" id="tasks-container">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Fetching your tasks from the database...</p>
+          </div>
+          <!-- Tasks will be injected here dynamically by app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="app-footer">
+      <div class="footer-info">
+        <p><strong>Sir Syed University of Engineering & Technology</strong></p>
+        <p>Web Technologies (AIT-232T) — Assignment #3</p>
+      </div>
+      <div class="footer-student">
+        <p>ID: 2025S-BAIT-023 | Semester: 3</p>
+        <p>Instructor: Khawaja Moinuddin Jamal</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Client JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

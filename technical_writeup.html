@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIT-232T Assignment 3 - Technical Write-Up & Checklist</title>
+  
+  <!-- Google Fonts for Print & Screen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Mermaid.js for Sequence Diagram Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'default',
+      securityLevel: 'loose',
+      sequence: {
+        actorMargin: 50,
+        boxMargin: 10,
+        messageMargin: 35
+      }
+    });
+  </script>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --border: #d1d5db;
+      --bg-light: #f9fafb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+
+    /* Print settings optimization */
+    @media print {
+      body {
+        padding: 20px;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+    }
+
+    /* SSUET Custom Header block */
+    .university-header {
+      text-align: center;
+      border-bottom: 3px double var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .university-header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .university-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .metadata-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 8px;
+      background-color: var(--bg-light);
+    }
+
+    .metadata-item span {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Core Typo */
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-top: 25px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    ol, ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Sequence Diagram Panel */
+    .diagram-container {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px;
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Table styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: var(--bg-light);
+    }
+
+    .status-badge {
+      font-weight: bold;
+      color: #10b981; /* green */
+    }
+
+    /* Print Floating instructions helper */
+    .print-banner {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .print-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.2s;
+    }
+
+    .print-btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Only Print Helper Banner -->
+  <div class="print-banner no-print">
+    <span>💡 <strong>Tip:</strong> You can print this page directly to a PDF file for your assignment submission.</span>
+    <button class="print-btn" onclick="window.print()">Print to PDF</button>
+  </div>
+
+  <!-- University Letterhead -->
+  <header class="university-header">
+    <h1>Sir Syed University of Engineering & Technology</h1>
+    <h2>Computer Science & Information Technology Department</h2>
+    <div style="font-weight: 500; margin-top: 5px; color: var(--text-muted);">
+      Spring 2026 // Web Technologies (AIT-232T) // Assignment #3
+    </div>
+  </header>
+
+  <!-- Student & Assignment Metadata -->
+  <section class="metadata-grid">
+    <div class="metadata-item"><span>Student ID:</span> 2025S-BAIT-023</div>
+    <div class="metadata-item"><span>Semester / Batch:</span> Semester 3 / BIAT-2025S</div>
+    <div class="metadata-item"><span>Course:</span> Web Technologies (AIT-232T)</div>
+    <div class="metadata-item"><span>Instructor:</span> Khawaja Moinuddin Jamal</div>
+  </section>
+
+  <!-- Title -->
+  <div style="text-align: center; margin-bottom: 20px;">
+    <h2 style="font-family: 'Outfit', sans-serif; color: var(--primary); font-size: 1.5rem;">Technical Process Write-Up & API Checklist</h2>
+  </div>
+
+  <!-- Section 1 -->
+  <section>
+    <h3>1. End-to-End Lifecycle of an AJAX Request</h3>
+    <p>
+      An AJAX (Asynchronous JavaScript and XML) request enables the TaskSphere dashboard to update dynamically. When a user submits a new task, the application processes the request asynchronously from the browser client to the database engine and returns the response without executing a browser refresh.
+    </p>
+
+    <!-- Sequence Diagram Rendering -->
+    <div class="diagram-container">
+      <div class="mermaid">
+        sequenceDiagram
+          autonumber
+          actor User as User Input
+          participant Client as Client JS (app.js)
+          participant Express as Express Server (server.js)
+          participant Model as Mongoose Task
+          participant DB as MongoDB Atlas
+
+          User->>Client: Clicks "Add Task" button
+          Note over Client: Prevent form reload<br/>Client-side validation
+          Client->>Express: AJAX POST /api/tasks (JSON body)
+          Note over Express: Express JSON middleware parses body<br/>API payload validation
+          Express->>Model: Instantiate Mongoose schema
+          Model->>DB: MongoDB Wire Protocol (insertOne)
+          DB-->>Model: Success acknowledgement + BSON ObjectId
+          Model-->>Express: Return saved document object
+          Express-->>Client: HTTP 210 Created (JSON response)
+          Note over Client: Parse JSON payload<br/>Dynamic DOM insert & Toast alert
+      </div>
+    </div>
+
+    <p><strong>Step-by-Step Execution Lifecycle:</strong></p>
+    <ol>
+      <li><strong>Event Capture & Prevention:</strong> The client triggers the `submit` event listener. The script fires `event.preventDefault()` to stop the default form submission (which triggers a page refresh).</li>
+      <li><strong>Client Validation:</strong> Client-side scripting checks that the title length is &ge; 3 characters. An error message is rendered inline if validation fails, halting the request.</li>
+      <li><strong>Asynchronous Sending:</strong> The script triggers the modern `fetch()` API. It fires a non-blocking `POST` request to `/api/tasks` containing the serialized JSON body and the `'Content-Type': 'application/json'` header.</li>
+      <li><strong>Express Parsing & API Validation:</strong> The Express server routes the request. The body-parser middleware parses the request, and the server validates that the payload fields match the required API format.</li>
+      <li><strong>Mongoose Modeling:</strong> The server maps the data to the Mongoose Task model. Mongoose validates field types (`String` title/category, `Boolean` completion flag, `Date` due date, and `String` priority enum).</li>
+      <li><strong>Database Persistence:</strong> Mongoose issues a database insert command over the TCP socket connection to the MongoDB Atlas cluster. MongoDB creates the BSON document and appends a unique `_id`.</li>
+      <li><strong>Response Dispatch:</strong> The database returns the saved document. Express returns the data to the client with an HTTP `201 Created` status code.</li>
+      <li><strong>Dynamic UI Redraw:</strong> The fetch Promise resolves. JavaScript parses the response, updates the dashboard stats counters, inserts the task card into the HTML structure, and runs a CSS slide-in transition.</li>
+    </ol>
+  </section>
+
+  <!-- Page Break for Printing clean -->
+  <div class="page-break"></div>
+
+  <!-- Section 2 -->
+  <section style="margin-top: 20px;">
+    <h3>2. Production Deployment Configurations</h3>
+    <p>
+      Deploying Node.js applications to cloud hosting environments (such as Render, Heroku, or Vercel) requires managing environmental configurations and dependencies:
+    </p>
+    <ul>
+      <li><strong>Dynamic Port Binding:</strong> Hosting platforms assign random ports. The Express server binds to `process.env.PORT` with a local fallback: `const PORT = process.env.PORT || 5000;`.</li>
+      <li><strong>Database Secret Management:</strong> Database URIs contain passwords and must not be committed to GitHub. The database URI is stored as a secret environment variable `MONGODB_URI` in the cloud provider's dashboard.</li>
+      <li><strong>Node Engine Definition:</strong> Specifying node versions in the `package.json` `"engines"` object ensures the cloud provider deploys a runtime environment matching the local development setup.</li>
+      <li><strong>Start Script Setup:</strong> Development dependencies (like `nodemon`) are excluded in production. The `"start": "node server.js"` script runs the server using standard node execution.</li>
+      <li><strong>Static File Serving:</strong> Serves the client-side code (`/frontend`) directly from Express using `express.static()`. Hosting the frontend and backend on the same port eliminates CORS errors and simplifies deployment.</li>
+    </ul>
+  </section>
+
+  <!-- Section 3 -->
+  <section>
+    <h3>3. Functional API Test Checklist</h3>
+    <p>
+      The following checklist confirms the execution of local verification test cases performed on the Express server:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Expected Response</th>
+          <th>Actual Response</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>TC-1</strong></td>
+          <td><code>GET</code></td>
+          <td>/api/tasks</td>
+          <td>Returns list of tasks; returns empty list <code>[]</code> if none exist.</td>
+          <td>Returned empty array list (HTTP 200 OK)</td>
+          <td class="status-badge">PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>TC-2</strong></td>
+          <td><code>POST</code></td>
+          <td>/api/tasks</td>
+          <td>Rejects tasks missing title with <code>400 Bad Request</code>.</td>
+          <td>Returned payload validation error (HTTP 400)</td>
+          <td class="status-badge">PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>TC-3</strong></td>
+          <td><code>POST</code></td>
+          <td>/api/tasks</td>
+          <td>Creates task, returns task with DB id and <code>201 Created</code>.</td>
+          <td>Returned task object with ID (HTTP 201 Created)</td>
+          <td class="status-badge">PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>TC-4</strong></td>
+          <td><code>GET</code></td>
+          <td>/api/tasks</td>
+          <td>Retrieves task list showing created tasks.</td>
+          <td>Returned array list containing the task (HTTP 200 OK)</td>
+          <td class="status-badge">PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>TC-5</strong></td>
+          <td><code>DELETE</code></td>
+          <td>/api/tasks/:id</td>
+          <td>Deletes task, returns confirmation and <code>200 OK</code>.</td>
+          <td>Deleted task, returned success response (HTTP 200 OK)</td>
+          <td class="status-badge">PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>TC-6</strong></td>
+          <td><code>GET</code></td>
+          <td>/api/tasks</td>
+          <td>Confirms item deletion; returns empty list <code>[]</code>.</td>
+          <td>Returned empty array list (HTTP 200 OK)</td>
+          <td class="status-badge">PASSED</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>
