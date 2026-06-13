@@ -87,16 +87,18 @@ http://localhost:5000
 
 ## Production Deployment Guide
 
-This repository is designed to be deployed as a single web service.
+This repository is structured for single-service containerized deployment.
 
-### Deploying to Render
-1. Create a free account on [Render](https://render.com).
-2. Connect your GitHub repository containing this project.
-3. Create a new **Web Service**.
-4. Set the configuration details:
-   - **Build Command:** `cd backend && npm install`
-   - **Start Command:** `cd backend && npm start`
-5. Go to the **Environment** tab on Render and add your variables:
-   - `PORT`: `5000` (or leave blank; Render binds it automatically)
-   - `MONGODB_URI`: *Your secure MongoDB Atlas Connection String*
-6. Deploy the service. Render will build the node packages, link your Atlas database, and host the frontend dashboard live.
+### Deploying to Railway
+
+1. Create a free account on [Railway](https://railway.app) and sign in using your GitHub account.
+2. Click **"New Project"** and select **"Deploy from GitHub repo"**.
+3. Choose your repository (e.g., `ssuet-web-tech-assignment-3`).
+4. Click **"Configure Decs"** or go to the project settings:
+   - **Crucial Setting:** Under **Settings**, set the **Root Directory** to `backend`. (This tells Railway to find `backend/package.json`, install node packages, and run the server from the backend subdirectory while still allowing the server to resolve the frontend files at `../frontend`).
+5. Set up the Database (Two options):
+   - **Option A (Atlas):** Go to the **Variables** tab and add `MONGODB_URI` set to your MongoDB Atlas connection string.
+   - **Option B (Railway Native - Recommended):** Click the **"+" (New)** button in your Railway project canvas, select **"Database"**, and choose **"Add MongoDB"**. Once created, Railway automatically generates a MongoDB service and connects it. You just need to link it by adding a variable `MONGODB_URI` set to `${{MongoDB.MONGODB_URL}}` (or Railway will inject it automatically).
+6. Generate Public Domain:
+   - Go to the **Settings** tab of your web service, scroll down to the **Networking** section, and click **"Generate Domain"**.
+7. Deploy. Railway will build and serve your Express backend and static glassmorphic frontend dashboard live.
