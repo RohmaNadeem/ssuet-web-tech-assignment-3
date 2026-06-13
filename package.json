@@ -1,0 +1,19 @@
+{
+  "name": "ssuet-web-tech-assignment-3-root",
+  "version": "1.0.0",
+  "description": "Root package.json to facilitate single-click deployment on platforms like Glitch.",
+  "main": "backend/server.js",
+  "scripts": {
+    "install": "cd backend && npm install",
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
